@@ -1,0 +1,314 @@
+\documentclass{note}
+\usepackage{amsmath}
+\newcommand{\RN}{\operatorname{RN}}
+\newcommand{\ulp}{\operatorname{ulp}}
+\newcommand{\sA}{\sqrt{A}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\proof}{\par\noindent\emph{Proof.}\ }
+\newcommand{\qed}{\hfill\rule{5pt}{5pt}\par\vskip 4pt}
+\title{Exact ulp error bounds for the product of two rounded values}
+\author{dIHlHIb}
+\date{24 December 2026. Preprint, not reviewed by a journal or by a human expert.}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two real numbers $m$ and $n$ are rounded to nearest in binary floating-point
+arithmetic of precision $p$, and the two rounded values are multiplied with a
+third rounding. Brisebarre, Muller and Picot proved in 2023 that the error is at
+most $5/2+2^{-p}/2$ units in the last place (ulp) of the exact product $mn$,
+showed that the constant $5/2$ is asymptotically optimal for even $p$, and
+conjectured the same for odd $p$. We prove the conjecture, for every rule of
+breaking ties, by an elementary extension of their example. For rounding to nearest
+even we then determine, at each fixed precision, the supremum $S_p$ of the error
+over all real $m,n$ and the maximum $M_p$ over products
+$(a+b)(c+d)$ of sums of two floating-point numbers. For $p\ge7$ both follow
+from an exact integer rule, which inspects at most 64 candidates when $p\ge22$. Both lie
+strictly below $5/2$, at a distance of exact order $2^{-p/2}$. For $p\le6$ they are found by exhaustion.
+In binary64 the two values agree and are $2.499999990224\ldots$ ulp; in binary32
+the supremum is not attained.
+\end{abstract}
+
+\section{Setting, prior work and results}
+Let $\RN$ be rounding to nearest in radix 2 and precision $p$, with the leading bit
+counted in $p$ and with an unbounded exponent range (see \cite{BJMM} for background). For a real $t\ne0$ let
+$\ulp(t)=2^{\lfloor\log_2|t|\rfloor-p+1}$. For real $m,n$ with $mn\neq0$ put
+\[
+ h=\RN(m),\qquad k=\RN(n),\qquad s=\RN(hk),\qquad
+ E_p(m,n)=\frac{|s-mn|}{\ulp(mn)} .
+\]
+The object of study is a product of \emph{two rounded values}: both factors carry
+a rounding error of their own. The product of a floating-point number by one
+rounded constant has only one such error and is a different problem.
+
+\paragraph{Known.} Brisebarre, Muller and Picot \cite{BMP,BMPj} treat this product in
+Section~V of the conference paper \cite{BMP}. Their Property~5.2 states
+$E_p\le 5/2+u/2$ with $u=2^{-p}$ (we read the second factor there as
+$\RN(n)$, as its proof does). They give, for even $p$, the factors
+$m=2^p+2^{p/2}-1$ and $n=2^{p+1}-2^{p/2+1}+3$, whose error tends to $5/2$, and state as a
+conjecture, without proof, that the bound is also asymptotically optimal for odd
+$p$. They illustrate the bound with four binary32 numbers $x,y,z,t$ ($p=24$) for which
+$(x+y)(z+t)$ has error $2.4993897\ldots$ ulp. For odd $p$ they report a product
+$(ef)(gh)$ of binary64 numbers ($p=53$) with error $2.4999982$ ulp.
+
+\paragraph{New, as far as our search shows.} Let $S_p$ be the supremum of $E_p$ over
+real $m,n$, and $M_p$ the maximum of $E_p$ over $m=a+b$, $n=c+d$ with
+$a,b,c,d$ numbers of precision $p$ and the sums taken exactly before the
+rounding $\RN$. This is what
+a program evaluates when it computes \texttt{(a+b)*(c+d)}. Write $A=2^p$.
+
+\begin{theorem}\label{t:conj}
+Let $p\ge7$ and let $\RN$ break ties by any rule. There are four numbers
+$a,b,c,d$ of precision $p$ with
+\[
+ E_p(a+b,\,c+d)>\frac52-\frac{8\sA+1}{2A}.
+\]
+Hence the bound of Property~5.2 is asymptotically optimal for all precisions,
+odd or even.
+\end{theorem}
+
+\begin{theorem}\label{t:exact}
+Let $p\ge7$ and let $\RN$ break ties to even. Then
+\[
+ \frac{\sA-2}{2A}<\frac52-S_p\le\frac52-M_p<\frac{8\sA+1}{2A},
+\]
+and $S_p$, $M_p$ are the rational numbers produced by the rule in Section~\ref{s:rule},
+which examines one pair $(h,k)$ for each integer $q$ with $1\le q\le A/8$, and
+only $1\le q\le64$ if $p\ge22$.
+\end{theorem}
+
+In particular $E_p<5/2$ strictly for ties to even, which removes the term $u/2$
+from the bound. The supremum itself is $5/2-\Theta(\sqrt u)$.
+Theorem~\ref{t:conj} by itself is a modest step: for even $p$ the first family below
+contains the published example, and the odd case needs only an integer near
+$2^{p/2}$ in place of $2^{p/2}$. The finite rule and the distinction
+between $S_p$ and $M_p$ are the main content of this note.
+
+\section{Reduction to one kind of cell}\label{s:cells}
+The error does not change under a change of sign of $m$ or $n$, under independent
+scalings by powers of two, or under exchange of $m$ and $n$. So let
+\[
+ A\le m,n<2A,\qquad h\le k .
+\]
+The $p$-bit numbers in $[A,2A]$ are the even integers there. Products below $B:=2A^2$ are
+rounded to multiples of $2A$, products in $[B,2B]$ to multiples of $4A$, and
+$\ulp(mn)$ is $2A$ or $4A$ in the same way. In this section ties go to even.
+
+\paragraph{Products that cannot be extremal.} We have $|m-h|\le1$, $|n-k|\le1$ and
+\begin{equation}\label{e:in}
+ |hk-mn|=|h(k-n)+n(h-m)|\le h+n .
+\end{equation}
+\emph{Case $mn\ge B$.} Here $h+n\le4A$ and the last rounding costs at most $2A$, so
+$E_p\le 6A/4A=3/2$.
+
+\emph{Case $mn<B$, and $s\le B$.} From $(m-A)(n-A)\ge0$ we get $m+n<3A$, so
+the quantity in \eqref{e:in} is at most $m+n+1<3A+1$. If $hk\le B$, the last rounding costs at
+most $A$, so $E_p<(4A+1)/2A=2+1/(2A)$. If $hk>B$ and $s=B$, then
+$|s-mn|=B-mn<hk-mn<3A+1$, which is smaller still.
+
+\paragraph{Crossing cells.} There remains $mn<B$ and $s>B$. Then
+$hk<mn+3A+1<B+3A+1<B+6A$, and hence $s=B+4A$. The midpoint $B+2A$ goes to the power
+of two $B$. So
+\begin{equation}\label{e:cross}
+ mn<B,\qquad B+2A<hk,\qquad s=B+4A,\qquad E_p=\frac{B+4A-mn}{2A}.
+\end{equation}
+The error now decreases when $mn$ grows. For a given pair $(h,k)$ we need the
+\emph{smallest} admissible $m$ and $n$. Clearly $h>A$, since $k\le2A$. The numbers that round to
+$h$ have infimum $h-1$, also if the factor is $2A$, and the infimum is attained if and
+only if $h\equiv0\pmod4$, because then the tie at $h-1$ goes to $h$. The same
+holds for $k$. Write
+\begin{equation}\label{e:par}
+ h=A+x,\quad k=2A-y,\quad q=x-y/2-1,\quad
+ D=hk-B-2A=2qA-xy,\quad W=D+y-x,
+\end{equation}
+with even $x\ge2$ and $y\ge0$. Expanding the product gives
+\begin{equation}\label{e:low}
+ (h-1)(k-1)=B-A+1+W .
+\end{equation}
+Crossing for real factors means $D>0$ and $W<A-1$. Since $D>0$ we have $q\ge1$.
+The supremum of $E_p$ on such a cell is $(5A-1-W)/(2A)$.
+
+\begin{lemma}\label{l:sum}
+Let $h\equiv2\pmod4$, $A<h<2A$. The smallest exact sum of two numbers of precision $p$ that
+exceeds $h-1$ is $h-1+1/A$, and it is $h+b$ with $b=-(1-1/A)$.
+\end{lemma}
+\proof
+Let $h-1<a+b<h-1+1/A$ with $|a|\ge|b|$. Then $|a|\ge(h-1)/2\ge A/2$, so $a$ is an
+integer, and in fact $a>0$. It is not $h-1$, because $h-1$ is odd and larger than $A$. Hence
+$|a-(h-1)|\ge1$ and $|b|>1-1/A\geq1/2$. All numbers of precision $p$ and magnitude
+at least $1/2$ are multiples of $2^{-p}=1/A$, so $a+b$ is a multiple of $1/A$.
+The open interval contains none. Finally $1-1/A=1-2^{-p}$ has $p$ bits.
+\qed
+
+For $h\equiv0\pmod4$ the value $h-1=h+(-1)$ is itself such a sum. Put
+$e=(h\bmod4)/2$ and $f=(k\bmod4)/2$. By \eqref{e:low} the smallest product of
+two sums in the cell is $B-A+1+V$ with
+\begin{equation}\label{e:V}
+ V=W+\frac{(k-1)e+(h-1)f}{A}+\frac{ef}{A^2},\qquad 0\le V-W<4 .
+\end{equation}
+It crosses if $V<A-1$, and the maximum of $E_p$ over sums in the cell is then
+$(5A-1-V)/(2A)$, a value that is attained.
+
+\section{Two families}\label{s:fam}
+Fix $q$. Then $y=2(x-1-q)$ and
+\begin{equation}\label{e:diag}
+ D=2\bigl(qA-x(x-1-q)\bigr),\qquad W=D+x-2(q+1).
+\end{equation}
+The conditions on the cell are $x\ge q+1$ (that is, $y\ge0$), $3x\le A+2+2q$ (that is, $h\le k$)
+and $D>0$. Let
+\[
+ l=2\lfloor(\sA+1)/2\rfloor,\qquad t=\sA-l,\qquad -1\le t<1 .
+\]
+
+\emph{Family 1, $t\le3/4$.} Take $q=1$, $x=l$. With $A=(l+t)^2$,
+\[
+ D=4(t+1)l+2t^2>0,\qquad W=(4t+5)l+2t^2-4 .
+\]
+(If $t=-1$ then $D=2$.) Since $y=2(l-2)$ is divisible by 4, so is $k$, and $f=0$.
+
+\emph{Family 2, $t>3/4$.} Take $q=4$, $x=2l+4$. Then
+\[
+ D=(16t-12)l+8t^2+8>0,\qquad W=(16t-10)l+8t^2+2 .
+\]
+
+\emph{Claim: $W+4<8\sA$ and $V<8\sA$ in both families, for $p\ge7$.} As $V<W+4$
+always, the first inequality is enough. We have $\sA>11$ and $l>\sA-1>10$.
+In family 1, $(W+4)-8\sA=(4t-3)l+2t^2-8t$. For fixed $l$ its derivative $4l+4t-8$ in $t$ is positive,
+so it is at most its value $-39/8$ at $t=3/4$.
+In family 2, $W+4<6l+14$ because $t<1$, and $8\sA=8l+8t>8l+6>6l+14$, as $l>10$.
+Further $8\sA<A-2$ and the conditions $x\ge q+1$ and
+$3x\le A+2+2q$ hold.
+
+Thus the cell crosses, for real factors and for sums, and the attained error exceeds
+$(5A-1-8\sA)/(2A)=5/2-(8\sA+1)/(2A)$. Because $A>8\sA+2$, this is larger than
+$2+1/(2A)$, the bound for all other products in Section~\ref{s:cells}. With ties to even
+this proves Theorem~\ref{t:conj} and the last inequality of Theorem~\ref{t:exact}.
+
+\paragraph{Other rules for ties.} As \cite{BMP} do for even $p$, we shift both factors slightly. Use the same $h,k$ but take both
+second summands equal to $-1+1/A$. Then $m=h-1+1/A$ and $n=k-1+1/A$ round to $h$ and $k$
+whatever the rule is, and $B+2A<hk<B+6A$ gives $s=B+4A$ without a tie. By \eqref{e:low},
+$mn=B-A+1+V'$ with $V'=W+(h+k-2)/A+1/A^2<W+4$. So $V'<8\sA$ by the claim, and the error exceeds the same bound.
+This proves Theorem~\ref{t:conj}. \qed
+
+For even $p$ with $\sA=2^{p/2}$ we have $t=0$, and family 1 is the published example of
+\cite{BMP}. For odd $p$ the only change is that $x$ is the even integer nearest to
+$2^{p/2}$, with family 2 for the case that this integer is too small.
+
+\section{Lower bound for the gap, and the finite rule}\label{s:rule}
+Let $(h,k)$ be any crossing cell, $p\ge7$. We bound $q$ first. Let $v=h-1$. Then
+$A\le v$, and $v^2\le(h-1)(k-1)<2A^2$. Hence
+\[
+ 2A+1+q=h+\frac k2< v+\frac{A^2}{v}+\frac32\le\frac{3A}{\sqrt2}+\frac32 ,
+\]
+because $v+A^2/v$ is increasing for $v\ge A$. This gives $q<0.1214A+1/2$. As $q$ is an integer,
+$1\le q\le A/8$ for $p\ge7$ (for $p=7$ the bound is $q\le16$).
+
+On a fixed $q$ the function $W$ in \eqref{e:diag} is strictly decreasing for real
+$x\ge q+1$, its derivative being $-4x+3+2q$. At the positive zero of $D$ it
+equals $x-2(q+1)$, so for $D>0$
+\begin{equation}\label{e:g}
+ W>\frac{\sqrt{(q+1)^2+4qA}-3(q+1)}2>g(q):=\sqrt{qA}-3(q+1)/2.
+\end{equation}
+The function $g$ is concave, so on $1\le q\le A/8$ it is at least the smaller of
+$g(1)=\sA-3$ and $g(A/8)=(1/\sqrt8-3/16)A-3/2$. The former is
+the smaller one for $p\ge7$. Hence $W>\sA-3$ for each crossing cell, and
+\[
+ \frac52-S_p=\frac{1+\min W}{2A}>\frac{\sA-2}{2A}.
+\]
+As $M_p\le S_p$ by definition, Theorem~\ref{t:exact} is proved except for the rule.
+
+\paragraph{The rule.} For each integer $q$ from 1 to $A/8$, let $x$ be the largest even integer
+with
+\[
+ q+1\le x\le\frac{A+2+2q}3,\qquad x(x-1-q)\le qA-1 ;
+\]
+skip $q$ if there is none. An integer square root gives $x$. Compute $h=A+x$, $k=2A-2(x-1-q)$, and
+$W$, $V$ from \eqref{e:par} and \eqref{e:V}. Then
+\[
+ S_p=\frac{5A-1-\min W}{2A},\qquad M_p=\frac{5A-1-\min V}{2A},
+\]
+with the two minima taken separately.
+
+\proof
+The second condition is $D>0$, and its left side increases for $x\ge q+1$, so the even $x$ allowed on a
+diagonal are consecutive. A step from $x$ to $x+2$ changes $W$ by
+$-(8x+2-4q)\le-(4x+6)\le-14$, while $V-W$ stays in $[0,4)$. So the largest
+$x$ minimises both $W$ and $V$ on the diagonal. The rule looks at cells with
+$D>0$ whether they cross or not, but by Section~\ref{s:fam} both minima are less than
+$8\sA<A-2$, so the minimising cells cross. Products outside crossing cells have smaller error, as shown.
+\qed
+
+\paragraph{At most 64 diagonals.} Let $p\ge22$. Then
+$g(65)=\sqrt{65A}-99>8\sA$ since $(\sqrt{65}-8)\sA>99$ for $\sA\ge2^{11}$, and
+$g(A/8)>8\sA$. By concavity $V\ge W>8\sA$ on every diagonal with $65\le q\le A/8$,
+while Section~\ref{s:fam} supplies a cell with $W\le V<8\sA$. Only $q\le64$ can
+contribute. \qed
+
+\paragraph{When is the supremum attained?} $S_p$ is attained by real factors if and
+only if some cell with minimal $W$ has $h\equiv k\equiv0\pmod4$, and this is also the condition for $M_p=S_p$. Indeed
+$M_p=S_p$ forces a cell with $V=\min W\le W\le V$, thus $e=f=0$; the converse is clear.
+
+\section{Values}
+\begin{center}
+\begin{tabular}{r|l|l|l}
+\hline
+$p$ & $S_p$ (real factors) & $M_p$ (sums of two numbers) & $5/2-S_p$ \\ \hline
+2 & $9/8=1.125$ & $9/8$ & \\
+3 & $29/16=1.8125$ & $221/128=1.7265625$ & \\
+4 & $57/32=1.78125$ & $57/32$ & \\
+5 & $151/64=2.359375$ & $151743/65536=2.315414\ldots$ & \\
+6 & $283/128=2.2109375$ & $283/128$ & \\
+7 & $615/256=2.402343\ldots$ & $615/256$ & $9.8\cdot10^{-2}$ \\
+8 & $1245/512=2.431640\ldots$ & $2.429512\ldots$ & $6.8\cdot10^{-2}$ \\
+11 & $10149/4096=2.477783\ldots$ & $2.477305\ldots$ & $2.2\cdot10^{-2}$ \\
+24 & $83877535/33554432=2.499745339\ldots$ & $2.499745249\ldots$ & $2.5\cdot10^{-4}$ \\
+53 & $45035996097597883/2^{54}=2.499999990224\ldots$ & the same & $9.8\cdot10^{-9}$ \\
+\hline
+\end{tabular}
+\end{center}
+The rows $p\le6$ come from exhaustion over all pairs $(h,k)$ and are not covered by the
+theorems.
+Two programs, in exact rational arithmetic for $p\le7$ and in 64-bit integers for $p\le12$, evaluate
+the error at the ends of every cell and at the jump of the ulp. For $7\le p\le12$ this
+exhaustion agrees with the rule in both columns.
+
+Operands that attain $M_p$ are, in binary32 ($p=24$),
+\[
+ (16783010+b)\,(33542850+b),\qquad b=-(1-2^{-24}),
+\]
+and in binary64 ($p=53$)
+\[
+ (9007199419123468-1)\,(18014398180717040-1).
+\]
+In binary64 the computed value is $2^{107}+2^{55}$. In both formats a
+direct evaluation in hardware gives the predicted result. These are worst cases over both
+operands. They say nothing about typical errors.
+
+\section{Limits}
+The results are for radix 2 without underflow or overflow, for three separate
+roundings to nearest at one precision, without a fused multiply-add across them. The values of $S_p$, $M_p$ and
+the strict bound $5/2$ are for ties to even only; Theorem~\ref{t:conj} holds for
+all rules for ties. The conjecture concerns the constant in the bound,
+not a bound for a particular pair of functions $m,n$. We read the 2023 conference text, not the
+typeset journal version \cite{BMPj}, and searched for later work through web search
+only; an unnoticed earlier proof is possible.
+
+\paragraph{Use of AI.} The proofs, the programs and this text were produced with heavy use of
+AI systems. Two independent AI reviews re-derived the main steps and recomputed the values with separate
+programs. Parts of the present version, among them the two families and the bound of
+64 diagonals, come from one of these reviews and were then re-derived once more. No human
+expert and no journal has reviewed this work, and there is no machine-checked proof.
+
+\begin{thebibliography}{9}
+\bibitem{BMP} N. Brisebarre, J.-M. Muller and J. Picot. Error in ulps of the
+multiplication or division by a correctly-rounded function or constant in binary
+floating-point arithmetic. 30th IEEE Symposium on Computer Arithmetic (ARITH 2023). Preprint
+hal-04044716.
+\bibitem{BMPj} N. Brisebarre, J.-M. Muller and J. Picot. Error in ulps of the
+multiplication or division by a correctly-rounded function or constant in binary
+floating-point arithmetic. IEEE Transactions on Emerging Topics in Computing, 2024.
+doi 10.1109/TETC.2023.3294986.
+\bibitem{BJMM} S. Boldo, C.-P. Jeannerod, G. Melquiond and J.-M. Muller. Floating-point
+arithmetic. Acta Numerica 32, 203--290, 2023. doi 10.1017/S0962492922000101.
+\end{thebibliography}
+\end{document}

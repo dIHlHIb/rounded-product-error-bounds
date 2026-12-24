@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Exact ulp error bounds for the product of two rounded values"
+type: software
+authors:
+  - alias: dIHlHIb
+version: 1.0.0
+date-released: 2026-12-24
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - floating-point arithmetic
+  - rounding error
+  - ulp
+  - worst-case error
+references:
+  - type: article
+    title: "Error in ulps of the multiplication or division by a correctly-rounded function or constant in binary floating-point arithmetic"
+    authors:
+      - family-names: Brisebarre
+        given-names: Nicolas
+      - family-names: Muller
+        given-names: Jean-Michel
+      - family-names: Picot
+        given-names: Joris
+    journal: "IEEE Transactions on Emerging Topics in Computing"
+    year: 2024
+    doi: 10.1109/TETC.2023.3294986
