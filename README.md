@@ -56,6 +56,22 @@ Worst case in binary64 (try it in any language):
 
     (9007199419123468.0 + -1.0) * (18014398180717040.0 + -1.0)
 
+## Partial Lean proof
+
+Lean 4.19.0 checks **result 1**: for every `p >= 7`, odd or even, there are four `p`-bit numbers for which the error of
+`(a+b)*(c+d)` is larger than `5/2 - (8*sqrt(2^p) + 1) / 2^(p+1)` ulp. The same four numbers work for every rule for breaking ties.
+Lean also checks the rounded value of the binary64 example above.
+
+Lean does **not** cover result 2, the exact worst cases `S_p` and `M_p`, the finite rule, the strict bound
+`5/2` or the lower bound on the gap, nor result 3. The earlier upper bound `5/2 + 2^-p/2`, needed to conclude that `5/2` is optimal,
+is taken from the literature and is not in Lean. [STATUS.md](STATUS.md) goes through the claims one by one.
+
+    sh check.sh
+
+builds the [sources](lean) in a temporary directory with Lean 4.19.0 and its bundled library, and prints the axioms used. Set
+`LEAN` to the absolute path of the executable if it is not on PATH. The paper predates this addition, so its remark that there is no
+machine-checked proof describes the state before it.
+
 ## Reproduce
 
 Python 3.8 or later and a C99 compiler, nothing else. The run takes seconds.
@@ -79,7 +95,7 @@ here was made with a XeTeX-based engine and other fonts, so line breaks will dif
 * `S_p`, `M_p` and the strict bound `5/2` are for ties to even only. The result on the
   conjecture is for all rules for ties.
 * These are worst cases over both operands. They say nothing about typical errors.
-* The proofs are on paper. There is no machine-checked proof. The programs check
+* The proofs are on paper. Only the part named above is also checked in Lean. The programs check
   finitely many precisions.
 * The search for earlier work used web search. The 2023 paper was read in its conference
   version, not in the journal version. An unnoticed earlier proof is possible;
@@ -89,7 +105,8 @@ here was made with a XeTeX-based engine and other fonts, so line breaks will dif
 
 The proofs, the programs and the text were produced with heavy use of AI systems.
 Independent AI reviews re-derived the proofs and recomputed the values with their own
-programs, and parts of the present argument come from one of those reviews. **No
+programs, and parts of the present argument come from one of those reviews. Another AI review compared the Lean
+statements with the paper, rebuilt the Lean proof and tested stronger statements. **No
 human expert and no journal has reviewed this work.**
 
 ## Licence

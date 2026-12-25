@@ -3,4 +3,4 @@ repository are Copyright (c) 2026 dIHlHIb and licensed under the Creative Common
 Attribution 4.0 International licence (CC BY 4.0):
 https://creativecommons.org/licenses/by/4.0/
 
-The programs and `paper/note.cls` are under the MIT licence in `LICENSE`.
+The programs (including the Lean sources and the shell scripts) and `paper/note.cls` are under the MIT licence in `LICENSE`.
