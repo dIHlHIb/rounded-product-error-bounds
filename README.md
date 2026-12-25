@@ -69,8 +69,8 @@ is taken from the literature and is not in Lean. [STATUS.md](STATUS.md) goes thr
     sh check.sh
 
 builds the [sources](lean) in a temporary directory with Lean 4.19.0 and its bundled library, and prints the axioms used. Set
-`LEAN` to the absolute path of the executable if it is not on PATH. The paper predates this addition, so its remark that there is no
-machine-checked proof describes the state before it.
+`LEAN` to the absolute path of the executable if it is not on PATH. The paper names
+the one theorem that has a Lean proof.
 
 ## Reproduce
 
