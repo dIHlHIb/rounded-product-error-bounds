@@ -10,8 +10,8 @@ case "$("$LEAN" --version)" in
     *) echo "Use Lean 4.19.0 or set LEAN to its absolute path." >&2; exit 1 ;;
 esac
 
-modules='Binary Cross'
-main='Cross.conjecture Cross.binary64 Cross.roundedFactors'
+modules='Binary Mesh Cross SumGap Corners Rounding Output Split Upper Attain RealFactors RealBounds Diagonal Gap Rule Values Formats'
+main='Cross.conjecture Cross.binary64 Cross.roundedFactors Cross.gapSum Cross.upper Cross.attained Cross.realUpper Cross.realLower Cross.onDiagonal Cross.gap Cross.shortList Cross.exactM Cross.exactS Cross.exactMaxima Cross.row7 Cross.row8 Cross.row11 Cross.row24 Cross.row53'
 
 banned='sorry|sorryAx|admit|axiom|unsafe|unsafeCast|implemented_by|extern|opaque|partial'
 banned="$banned|native_decide|ofReduceBool|ofReduceNat|notation|infix|infixl|infixr|postfix|prefix"

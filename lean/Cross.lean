@@ -44,7 +44,7 @@ structure Cell (A h k r : Int) : Prop where
 
 -- Use 2A ≤ 2l²+3l for the switch. This slightly changes the cut
 -- in §3 and keeps all comparisons integral.
-private theorem families {A : Int} (ha : 128 ≤ A) (da : 2 ∣ A) :
+theorem families {A : Int} (ha : 128 ≤ A) (da : 2 ∣ A) :
     ∃ h k r : Int, Cell A h k r := by
   obtain ⟨l,d,b,big,lo,hi⟩ := bracket ha
   have dl := Int.dvd_mul_right (2:Int) l

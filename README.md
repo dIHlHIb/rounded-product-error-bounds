@@ -62,15 +62,22 @@ Lean 4.19.0 checks **result 1**: for every `p >= 7`, odd or even, there are four
 `(a+b)*(c+d)` is larger than `5/2 - (8*sqrt(2^p) + 1) / 2^(p+1)` ulp. The same four numbers work for every rule for breaking ties.
 Lean also checks the rounded value of the binary64 example above.
 
-Lean does **not** cover result 2, the exact worst cases `S_p` and `M_p`, the finite rule, the strict bound
-`5/2` or the lower bound on the gap, nor result 3. The earlier upper bound `5/2 + 2^-p/2`, needed to conclude that `5/2` is optimal,
-is taken from the literature and is not in Lean. [STATUS.md](STATUS.md) goes through the claims one by one.
+Lean now proves the exact extrema in **result 2** for normalized inputs at every
+`p >= 7`, including the finite rule, its 64-diagonal cutoff and the lower
+gap inequality implying the strict bound `5/2`. It checks both values in the five table rows
+from 7 through 53, and that the rounded factors of the binary32 and binary64
+operands displayed in the paper are optimal. The criterion for attainment by
+real factors, including the remark that the supremum at `p = 24` is not attained,
+and result 3 are not in Lean. For other tie rules, the upper bound `5/2 + 2^-p/2`,
+needed to conclude that `5/2` is optimal, is taken from the literature and is not
+in Lean. [STATUS.md](STATUS.md) goes through the claims one by one.
 
     sh check.sh
 
 builds the [sources](lean) in a temporary directory with Lean 4.19.0 and its bundled library, and prints the axioms used. Set
-`LEAN` to the absolute path of the executable if it is not on PATH. The paper names
-the one theorem that has a Lean proof.
+`LEAN` to the absolute path of the executable if it is not on PATH. The unchanged paper predates the proofs for
+result 2; its closing statement that Theorem 2, the optimality of the example and the table are not proved in Lean is out of date. The [Lean guide](lean/README.md) explains the additional proofs,
+the units and the binary expansion model.
 
 ## Reproduce
 
@@ -105,8 +112,8 @@ here was made with a XeTeX-based engine and other fonts, so line breaks will dif
 
 The proofs, the programs and the text were produced with heavy use of AI systems.
 Independent AI reviews re-derived the proofs and recomputed the values with their own
-programs, and parts of the present argument come from one of those reviews. Another AI review compared the Lean
-statements with the paper, rebuilt the Lean proof and tested stronger statements. **No
+programs, and parts of the present argument come from one of those reviews. Another AI review compared the earlier Lean
+statements with the paper, rebuilt that proof and tested stronger statements. An independent AI reader compared the added Lean statements with the text. **No
 human expert and no journal has reviewed this work.**
 
 ## Licence
