@@ -250,6 +250,7 @@ $M_p=S_p$ forces a cell with $V=\min W\le W\le V$, thus $e=f=0$; the converse is
 
 \section{Values}
 \begin{center}
+\setlength{\tabcolsep}{5.5pt}
 \begin{tabular}{r|l|l|l}
 \hline
 $p$ & $S_p$ (real factors) & $M_p$ (sums of two numbers) & $5/2-S_p$ \\ \hline
@@ -297,7 +298,7 @@ only; an unnoticed earlier proof is possible.
 AI systems. Two independent AI reviews re-derived the main steps and recomputed the values with separate
 programs. Parts of the present version, among them the two families and the bound of
 64 diagonals, come from one of these reviews and were then re-derived once more. No human
-expert and no journal has reviewed this work. The repository contains Lean~4 proofs of Theorem~\ref{t:conj} and of the computed binary64 value $2^{107}+2^{55}$ in the example above. It does not contain a full proof in Lean of Theorem~\ref{t:exact}, of the optimality of that example or of the table of worst cases.
+expert and no journal has reviewed this work. The repository contains Lean~4 proofs of Theorem~\ref{t:conj} and of the computed binary64 value $2^{107}+2^{55}$ in the example above. For $p\ge7$ Lean also proves the normalized extrema and finite rule of Theorem~\ref{t:exact}, the corresponding table values and optimality of the displayed binary32 and binary64 factors. The general real attainment criterion, nonattainment of $S_{24}$ and exhaustion for $p=2$ through $6$ remain outside Lean.
 
 \begin{thebibliography}{9}
 \bibitem{BMP} N. Brisebarre, J.-M. Muller and J. Picot. Error in ulps of the

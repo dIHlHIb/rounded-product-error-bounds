@@ -14,8 +14,7 @@
 | Values in the table for p ≥ 7 | **PROVED** by row7, row8, row11, row24, row53. `inputs24` and `inputs53` prove that the rounded factors of the displayed operands are optimal. That S_24 is not attained is **NOT covered**. |
 | General real attainment criterion, exhaustion for p = 2 to 6, hardware runs | **NOT covered**. |
 
-The last paragraph of the unchanged paper predates the exact extrema,
-optimality and table proofs in this copy. See the [Lean guide](lean/README.md)
+See the [Lean guide](lean/README.md)
 for the normalization convention. Theorems begin after sign and exponent
 normalization. The binary expansion model and its error comparisons are
 defined directly. There is no translation from an external real library or

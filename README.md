@@ -52,7 +52,7 @@ conjectured the same for odd `p`.
 | 24 | 83877535/33554432 = 2.499745339..., not attained | 2.499745249... | rule |
 | 53 | 45035996097597883/2^54 = 2.499999990224..., attained | the same | rule |
 
-Worst case in binary64 (try it in any language):
+For this binary64 worst case, round each sum separately and then the product to binary64, always to nearest with ties to even. Avoid extended intermediates and folding the whole expression before rounding.
 
     (9007199419123468.0 + -1.0) * (18014398180717040.0 + -1.0)
 
@@ -75,8 +75,7 @@ in Lean. [STATUS.md](STATUS.md) goes through the claims one by one.
     sh check.sh
 
 builds the [sources](lean) in a temporary directory with Lean 4.19.0 and its bundled library, and prints the axioms used. Set
-`LEAN` to the absolute path of the executable if it is not on PATH. The unchanged paper predates the proofs for
-result 2; its closing statement that Theorem 2, the optimality of the example and the table are not proved in Lean is out of date. The [Lean guide](lean/README.md) explains the additional proofs,
+`LEAN` to the absolute path of the executable if it is not on PATH. The [Lean guide](lean/README.md) explains the additional proofs,
 the units and the binary expansion model.
 
 ## Reproduce
@@ -110,11 +109,11 @@ here was made with a XeTeX-based engine and other fonts, so line breaks will dif
 
 ## How this was made
 
-The proofs, the programs and the text were produced with heavy use of AI systems.
+By dIHlHIb. AI systems wrote the proofs, programs and text.
 Independent AI reviews re-derived the proofs and recomputed the values with their own
 programs, and parts of the present argument come from one of those reviews. Another AI review compared the earlier Lean
 statements with the paper, rebuilt that proof and tested stronger statements. An independent AI reader compared the added Lean statements with the text. **No
-human expert and no journal has reviewed this work.**
+human and no journal has reviewed this work.**
 
 ## Licence
 

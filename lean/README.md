@@ -57,4 +57,4 @@ below the proposed supremum, Above constructs exact dyadic streams that
 beat it uniformly by at least half a numerator unit over that rational's
 denominator. This formulation uses no external real-number library.
 
-Author dIHlHIb. Heavy AI assistance. No human expert or journal review.
+Author dIHlHIb. Written by AI systems. No human or journal review.
